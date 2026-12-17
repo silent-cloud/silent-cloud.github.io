@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "gh-pages -d build/client",
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
@@ -16,6 +16,7 @@
   "dependencies": {
     "@react-router/node": "^8.5.5",
     "@react-router/serve": "^8.5.5",
+    "antd": "^6.7.4",
     "isbot": "^5.1.36",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -1,5 +1,6 @@
 import {
   isRouteErrorResponse,
+  Link,
   Links,
   Meta,
   Outlet,
@@ -9,19 +10,6 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
-];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -33,7 +21,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <div className="site-layout">
+          <header className="site-header">
+            <Link className="site-brand" to="/" aria-label="Silent Cloud home">
+              <img className="brand-mark" src="/sunsplosion.png" alt="" />
+              <span>silent-cloud</span>
+            </Link>
+            <nav className="site-nav" aria-label="Main navigation">
+              <a href="#top">Home</a>
+              <a href="#about">About</a>
+              <a href="#projects">Projects</a>
+              <a href="#resume">Resume</a>
+            </nav>
+          </header>
+          <div className="site-content">{children}</div>
+          <footer className="site-footer">
+            <a className="footer-brand" href="#top">
+              silent-cloud
+            </a>
+            <span>Personal projects, built to learn and share.</span>
+            <a href="https://github.com/silent-cloud" target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          </footer>
+        </div>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -62,7 +73,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
+    <main className="error-page">
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
