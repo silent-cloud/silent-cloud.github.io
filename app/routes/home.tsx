@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { Route } from "./+types/home";
 
 type Project = {
@@ -69,9 +70,9 @@ export default function Home() {
             A growing collection of projects built to learn, experiment, and
             solve real problems across the stack.
           </p>
-          <a className="button button-primary" href="#projects">
+          <Link className="button button-primary" to="/#projects">
             Explore projects <span aria-hidden="true">↓</span>
-          </a>
+          </Link>
         </div>
         <div className="hero-art" aria-hidden="true">
           <img className="hero-image" src="/cloudy_day.png" alt="" />
@@ -207,24 +208,6 @@ export default function Home() {
               </div>
             </dl>
           </div>
-        </div>
-      </section>
-
-      <section className="closing-section page-container">
-        <div className="closing-card">
-          <div>
-            <p className="eyebrow">MORE TO COME</p>
-            <h2>Always learning. Always building.</h2>
-          </div>
-          <a
-            className="button button-light"
-            href="https://github.com/silent-cloud"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Visit GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <div className="closing-decoration" aria-hidden="true" />
         </div>
       </section>
     </main>

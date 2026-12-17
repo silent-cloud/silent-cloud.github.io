@@ -29,17 +29,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <span>silent-cloud</span>
             </Link>
             <nav className="site-nav" aria-label="Main navigation">
-              <a href="#top">Home</a>
-              <a href="#about">About</a>
-              <a href="#projects">Projects</a>
-              <a href="#resume">Resume</a>
+              <Link to="/#top">Home</Link>
+              <Link to="/#about">About</Link>
+              <Link to="/#projects">Projects</Link>
+              <Link to="/#resume">Resume</Link>
             </nav>
           </header>
           <div className="site-content">{children}</div>
           <footer className="site-footer">
-            <a className="footer-brand" href="#top">
+            <Link className="footer-brand" to="/#top">
               silent-cloud
-            </a>
+            </Link>
             <span>Personal projects, built to learn and share.</span>
             <a href="https://github.com/silent-cloud" target="_blank" rel="noreferrer">
               GitHub ↗

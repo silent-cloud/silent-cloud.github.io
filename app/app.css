@@ -381,7 +381,7 @@ a {
 }
 
 .resume-section {
-  padding-block: 76px 0;
+  padding-block: 76px;
 }
 
 .resume-heading {
@@ -640,7 +640,7 @@ a {
   }
 
   .resume-section {
-    padding-top: 58px;
+    padding-block: 58px;
   }
 
   .resume-heading {
